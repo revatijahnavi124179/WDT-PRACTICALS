@@ -1,0 +1,137 @@
+<!-- index.html -->  
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>My Portfolio</title> 
+  <style> 
+    * { 
+      margin: 0;       padding: 0;       box-sizing: border-box;       font-family: Arial, sans-serif; 
+    } 
+ 
+    body {       line-height: 1.6; 
+    } 
+ 
+    header {       background: #333; 
+      color: #fff;       padding: 15px 20px;       display: flex;       justify-content: space-between;       align-items: center; 
+    } 
+ 
+    header h1 {       font-size: 24px; 
+    } 
+ 
+    nav ul {       list-style: none;       display: flex; 
+    } 
+ 
+    nav ul li {       margin-left: 20px; 
+    } 
+ 
+    nav ul li a {       color: #fff;       text-decoration: none;       font-size: 16px; 
+    } 
+ 
+    .hero {       height: 80vh;       background: linear-gradient(to right, #6a11cb, #2575fc);       color: white; 
+      display: flex;       justify-content: center;       align-items: center;       text-align: center;       padding: 20px; 
+    } 
+ 
+    .hero h2 {       font-size: 40px; 
+    } 
+ 
+    .container {       padding: 40px 20px; 
+    } 
+ 
+    .about, .projects, .contact {       margin-bottom: 40px; 
+    } 
+ 
+    .projects-grid {       display: grid;       grid-template-columns: repeat(3, 1fr);       gap: 20px; 
+    } 
+ 
+    .card {       border: 1px solid #ddd;       padding: 20px;       border-radius: 8px;       text-align: center;       transition: 0.3s; 
+    } 
+ 
+    .card:hover {       transform: scale(1.05); 
+    } 
+ 
+    footer {       background: #333; 
+      color: #fff;       text-align: center;       padding: 15px; 
+    } 
+ 
+    /* Responsive Design */ 
+    @media (max-width: 992px) { 
+      .projects-grid {         grid-template-columns: repeat(2, 1fr); 
+      } 
+ 
+      .hero h2 {         font-size: 32px; 
+      } 
+    } 
+ 
+    @media (max-width: 600px) { 
+      header {         flex-direction: column; 
+      } 
+ 
+      nav ul {         flex-direction: column;         margin-top: 10px; 
+      } 
+ 
+      nav ul li {         margin: 10px 0; 
+      } 
+ 
+      .projects-grid {         grid-template-columns: 1fr; 
+      } 
+ 
+      .hero h2 {         font-size: 24px; 
+      } 
+    } 
+  </style> 
+</head> 
+<body> 
+ 
+  <header> 
+    <h1>My Portfolio</h1> 
+    <nav> 
+      <ul> 
+        <li><a href="#">Home</a></li> 
+        <li><a href="#about">About</a></li> 
+        <li><a href="#projects">Projects</a></li> 
+        <li><a href="#contact">Contact</a></li> 
+      </ul> 
+    </nav> 
+  </header> 
+ 
+  <section class="hero"> 
+    <div> 
+      <h2>Hello, I'm jahnavi</h2> 
+      <p>Creating modern and responsive websites</p> 
+    </div> 
+  </section> 
+ 
+  <div class="container"> 
+ 
+    <section id="about" class="about"> 
+      <h2>About Me</h2> 
+      <p>I am a passionate web developer with skills in HTML, CSS, and JavaScript.</p> 
+    </section> 
+ 
+    <section id="projects" class="projects"> 
+      <h2>My Projects</h2> 
+      <div class="projects-grid"> 
+        <div class="card">bus booking website</div> 
+        <div class="card">portfolio</div> 
+        <div class="card">student management system</div> 
+      </div> 
+    </section> 
+ 
+    <section id="contact" class="contact"> 
+      <h2>Contact Me</h2> 
+      <p>Phone:+91 7780******</p> 
+      <p>Email: revati.jahnavi@124179marwadiuniversity.ac.in</p> 
+      <p>Location:India</p> 
+    </section> 
+ 
+  </div> 
+ 
+  <footer> 
+    <p>© 2026 My Portfolio</p> 
+  </footer> 
+ 
+</body> 
+</html> 
+ 

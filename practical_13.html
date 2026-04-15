@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Form Validation</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f4f4;
+    }
+
+    .container {
+        width: 500px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+    }
+
+    input.error {
+        border-color: red;
+    }
+
+    .error-message {
+        color: white;
+        background: red;
+        padding: 4px 8px;
+        font-size: 12px;
+        margin-top: 3px;
+        display: inline-block;
+        border-radius: 3px;
+    }
+
+    button {
+        padding: 10px 15px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <form id="myForm">
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="name">
+            <div class="error-message" id="nameError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Occupation</label>
+            <input type="text" id="occupation">
+            <div class="error-message" id="occupationError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="text" id="email">
+            <div class="error-message" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Email</label>
+            <input type="text" id="confirmEmail">
+            <div class="error-message" id="confirmEmailError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Number</label>
+            <input type="text" id="number">
+            <div class="error-message" id="numberError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="date">
+            <div class="error-message" id="dateError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password">
+            <div class="error-message" id="passwordError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Repeat Password</label>
+            <input type="password" id="confirmPassword">
+            <div class="error-message" id="confirmPasswordError"></div>
+        </div>
+
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    function setError(id, message) {
+        document.getElementById(id).innerText = message;
+        document.getElementById(id.replace("Error","")).classList.add("error");
+        valid = false;
+    }
+
+    function clearError(id) {
+        document.getElementById(id).innerText = "";
+        document.getElementById(id.replace("Error","")).classList.remove("error");
+    }
+
+    let name = document.getElementById("name").value.trim();
+    let occupation = document.getElementById("occupation").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let confirmEmail = document.getElementById("confirmEmail").value.trim();
+    let number = document.getElementById("number").value.trim();
+    let date = document.getElementById("date").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    // Clear all errors
+    document.querySelectorAll(".error-message").forEach(e => e.innerText = "");
+    document.querySelectorAll("input").forEach(i => i.classList.remove("error"));
+
+    // Name
+    if (name === "") setError("nameError", "Input is not complete");
+
+    // Occupation
+    if (occupation === "") setError("occupationError", "Please put something here");
+
+    // Email
+    if (!email.match(/^[^ ]+@[^ ]+\.[a-z]{2,3}$/))
+        setError("emailError", "Invalid email");
+
+    // Confirm Email
+    if (email !== confirmEmail)
+        setError("confirmEmailError", "Emails do not match");
+
+    // Number
+    if (!number.match(/^[0-9]{10}$/))
+        setError("numberError", "Enter valid 10 digit number");
+
+    // Date
+    if (date === "")
+        setError("dateError", "Please select a date");
+
+    // Password
+    if (password.length < 6)
+        setError("passwordError", "Password must be at least 6 characters");
+
+    // Confirm Password
+    if (password !== confirmPassword)
+        setError("confirmPasswordError", "Passwords do not match");
+
+    if (valid) {
+        alert("Form submitted successfully!");
+    }
+});
+</script>
+
+</body>
+</html>

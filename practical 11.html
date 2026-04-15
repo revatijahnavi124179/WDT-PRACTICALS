@@ -1,0 +1,63 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <title>Horizontal Navigation Bar</title> 
+ 
+  <style> 
+    * { 
+      margin: 0;       padding: 0;       box-sizing: border-box;       font-family: Arial, sans-serif; 
+    } 
+ 
+    /* Navbar */     .navbar {       display: lex;       justify-content: space-between;       align-items: center;       background-color: #333;       padding: 15px 30px; 
+    } 
+ 
+    .logo {       color: white;       font-size: 20px;       font-weight: bold; 
+    } 
+ 
+    .nav-links {       list-style: none;       display: lex; 
+    } 
+ 
+    .nav-links li {       margin-left: 25px; 
+    } 
+ 
+    .nav-links a {       text-decoration: none;       color: white;       font-size: 16px;       transition: 0.3s; 
+    } 
+ 
+    .nav-links a:hover {       color: #00bcd4; 
+    } 
+ 
+    /* Main Content */     .content {       height: 80vh;       background-color: #f2f2f2;       display: lex;       justify-content: center;       align-items: center;       text-align: center; 
+    } 
+ 
+    .content h1 {       margin-bottom: 10px; 
+    } 
+ 
+    .content p {       color: #555; 
+    } 
+  </style> 
+</head> 
+ 
+<body> 
+ 
+  <!-- Navbar --> 
+  <nav class="navbar"> 
+    <div class="logo">brand</div> 
+ 
+    <ul class="nav-links"> 
+      <li><a href="#">Home</a></li> 
+      <li><a href="#">About</a></li> 
+      <li><a href="#">Services</a></li>       <li><a href="#">Contact</a></li> 
+    </ul> 
+  </nav> 
+ 
+  <!-- Content Section --> 
+  <div class="content"> 
+    <div> 
+      <h1>Welcome to Our Website!</h1> 
+      <p>Your brand is what other people say about you when you're not in the room.</p> 
+    </div> 
+  </div> 
+ 
+</body> 
+</html> 
